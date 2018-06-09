@@ -11,7 +11,7 @@ java -jar target\OLGA-0.0.3-with-dependencies.jar --code cs --library trinity --
 The following sections will go through the steps need to instantiate an ontology, persist it and query it.
 The source code for these steps can be found [here](./Example.zip).
 
-In case you want to try another ontology make you sure you take a look at this [URI Normalization](viii-uri-normalization-in-.net)
+In case you want to try another ontology make you sure you take a look at this URI Normalization at the user guide section.
 
 ### 2. Create a .NetFramework project
 
@@ -31,26 +31,21 @@ First, create a namespace to be used for the instantiated individuals and theirs
 ```csharp 
 static string ns = "http://example.com/test/";
 ```
-
-
-
 Trinity is based on the factory pattern which can be configured to work in memory of with a persistent triple store.
 
-#### 3.a. In Memory usage
+#### a. In Memory usage
 To use Trinity in memory the `StoreFactory` can be configured as follows:
 
 ```csharp 
 IStore _entityStore = StoreFactory.CreateStore("provider=dotnetrdf"); 
 ```
 
-
-#### 3.b. Persistence Triple Store usage
+#### b. Persistence Triple Store usage
 To use Trinity with a persistence store, the `StoreFactory` can be configured as follows:
 
 ```csharp
-IStore _entityStore = StoreFactory.CreateStore("provider=stardog;host=http://localhost:5820;uid=admin;pw=admin;sid=SarefExample");
+IStore _entityStore = StoreFactory.CreateStore("provider=stardog;host=http://localhost:5820;uid=admin;pw=admin;sid=DemoExample");
 ```
-
 Other persistence triple stores can be used with the StoreFactory which is based on DotNetRDF library as shown in [DotNetRDF documentation](https://github.com/dotnetrdf/dotnetrdf/wiki/UserGuide-Triple-Store-Integration) and [Trinity documentation](https://bitbucket.org/semiodesk/trinity/wiki/FirstSteps)
 
 Once the StoreFactory is configured, an `IModel` is used to create the instances of the model:
@@ -61,7 +56,7 @@ Once the StoreFactory is configured, an `IModel` is used to create the instances
 
 The `InitContext()` function is provided below:
 ```csharp
- static string ns = "https://w3id.org/saref/example/";
+ static string ns = "http://example.com/test/";
  static IModel context;
         
  public static void InitContext()
@@ -70,10 +65,10 @@ The `InitContext()` function is provided below:
   context = _entityStore.GetModel(new Uri(ns));
  }
 ```
-
+ 
 ### 4. Implementation using the Generated Library
 
-Now that the context is initialized, the Example ontology instantiation can take place.
+Now that the context is initialized, the Example Ontology instantiation can take place.
 
 
 #### a. In Memory
