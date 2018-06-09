@@ -1,10 +1,6 @@
-# OLGA: an Ontology Library GenerAtor
+# Home
 
-## Welcome !
-OLGA is a generic tool aiming to accelerate the adoption of [Standard W3C Semantic technology](https://www.w3.org/standards/semanticweb/) among developers.
-
-OLGA is licensed under the MIT License.
-Schneider Electric requests contributions to be provided back to benefit the community.
+This wiki serves as the primary source of information and documentation for users and evelopers.
 
 ## Table of Content
   * [Why? : Enhance Developer Experience](#why----enhance-developer-experience)
@@ -75,7 +71,9 @@ OLGA has been tested with the following ontologies:
 and many other internal ontologies.
 
 ## Getting Started
-To get started with using OLGA you may want to check out the following resources:
+To get started with OLGA you may want to check out the following resources:
+
+* [Home](https://github.com/EcoStruxure/OLGA/wiki/Home) - general information about OLGA
 
 * [User Guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide) - how to use various features of the library
 
@@ -115,6 +113,10 @@ Those who contribute over time will be invited to join the project as developers
   year={2017}
 }
 ```
+
+** Published work **
+
+For more info, refer to the [OLGA paper](./docs/OLGA-Semantics.pdf) presented at SEMANTICS'13- SIS-IoT Workshop, 2017.
 
 ### Dependencies 
 OLGA uses the following 3rd party libraries:
