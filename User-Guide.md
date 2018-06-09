@@ -3,6 +3,22 @@
 ## Getting Started
 Welcome to OLGA user guide, this provides an introduction to OLGA and how it can be used to instantiate an Ontology Model
 
+## Table Of Content
+- [Prerequisite](#prerequisite)
+- [Compile & Package](#compile---package)
+- [Run](#run)
+- [Options](#options)
+- [Restrictions](#restrictions)
+    + [1. Reserved keywords](#1-reserved-keywords)
+    + [2. Special Characters](#2-special-characters)
+    + [3. Empty Strings](#3-empty-strings)
+    + [4. Ontology Interdependencies](#4-ontology-interdependencies)
+    + [5. Constraints levels](#5-constraints-levels)
+    + [6. Individuals not conform to their Class Object/Data Properties](#6-individuals-not-conform-to-their-class-object-data-properties)
+    + [7. OWL Unions and Intersections](#7-owl-unions-and-intersections)
+    + [8. URI Normalization in .Net](#8-uri-normalization-in-net)
+
+
 ## Prerequisite
 OLGA is Java 8 based and relies on Maven to compile the generated code.
 Therefore, the following must be installed:
