@@ -59,7 +59,7 @@ OLGA can be configured with the following options:
 | --name | ${string} | Desired Generated Library Name | Mandatory |
 | --out | path | a path to output directory | Optional |
 | -preserve | None | relies on the Ontology URI when generating folder structure. When two or more ontologies are given as an input to OLGA it is preferable to use "-preserve" option to avoid overwriting the identical names entities | Optional |
-| --version | <major>.<minor>.<build>.<revision> | By default OLGA assigns the Ontology version to the generated library. When the version is missing, OLGA version is assigned to the generated library. This option allows the user to force the version of the generated library | Optional |
+| --version | `<major>.<minor>.<build>.<revision>` | By default OLGA assigns the Ontology version to the generated library. When the version is missing, OLGA version is assigned to the generated library. This option allows the user to force the version of the generated library | Optional |
 | -partial | None | Relevant for C# code generation only, appends the keyword `partial` to the generated code | Optional |
 
  
