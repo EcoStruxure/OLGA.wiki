@@ -4,21 +4,25 @@
 Welcome to OLGA user guide, this provides an introduction to OLGA and how it can be used to instantiate an Ontology Model
 
 ## Table Of Content
-- [Prerequisite](#prerequisite)
-- [Compile & Package](#compile---package)
-- [Run](#run)
-- [Options](#options)
-- [Restrictions](#restrictions)
-    + [1. Reserved keywords](#1-reserved-keywords)
-    + [2. Special Characters](#2-special-characters)
-    + [3. Empty Strings](#3-empty-strings)
-    + [4. Ontology Interdependencies](#4-ontology-interdependencies)
-    + [5. Constraints levels](#5-constraints-levels)
-    + [6. Individuals not conform to their Class Object/Data Properties](#6-individuals-not-conform-to-their-class-object-data-properties)
-    + [7. OWL Unions and Intersections](#7-owl-unions-and-intersections)
-    + [8. URI Normalization in .Net](#8-uri-normalization-in-net)
-
-
+* [Prerequisite](#prerequisite)
+  * [Compile & Package](#compile---package)
+  * [Run](#run)
+  * [Options](#options)
+  * [Restrictions](#restrictions)
+      - [1. Reserved keywords](#1-reserved-keywords)
+      - [2. Special Characters](#2-special-characters)
+      - [3. Empty Strings](#3-empty-strings)
+      - [4. Ontology Interdependencies](#4-ontology-interdependencies)
+      - [5. Constraints levels](#5-constraints-levels)
+      - [6. Individuals not conform to their Class Object/Data Properties](#6-individuals-not-conform-to-their-class-object-data-properties)
+      - [7. OWL Unions and Intersections](#7-owl-unions-and-intersections)
+      - [8. URI Normalization in .Net](#8-uri-normalization-in-net)
+      - [9. Code Generation](#9-code-generation)
+        * [Naming Conventions](#naming-conventions)
+        * [Axioms](#axioms)
+  * [Hello World Example](#hello-world-example)
+    
+    
 ## Prerequisite
 OLGA is Java 8 based and relies on Maven to compile the generated code.
 Therefore, the following must be installed:
@@ -157,6 +161,25 @@ In simple terms the .Net implementation will transform the following URI:
  `http://www.example.com#MyConcept` to `http://www.example.com/#MyConcept` by adding an extra **/** before **#MyConcept**.
  
  This can cause problems depending whether a persistence triple store will consider both forms the same or not. If they are not considered the same, SPARQL queries or LINQ queries will not return any result. 
+ 
+#### 9. Code Generation 
+OLGA generates code based on an Ontology model. 
+
+##### Naming Conventions
+The Semantic community established [best practices](http://perfectsemanticweb.appspot.com/documentation/SemanticWebBestPracticesForDummies.pdf?_sm_au_=iNVQTQZ7rPt4Dsw5) when creating models which are very different from the developers best practices and code conventions. 
+Therefore, since OLGA is about enabling developers, the code generation has to take the developers best practices into account.
+
+Below is an example where a transformation is applied:
+ ObjectProperty convention: `Building hasFloor some Floor` will be transformed to the following C# method
+ `List<Floor> Floors`. OLGA will transform `hasFloor some` to a list and transform Floor to its plural form.   
+ 
+##### Axioms
+
+The Ontology axioms are generated in C# as follows:
+* `A hasX some B` --> `List<B> X()`
+* `A hasX only B` --> `List<B> X()`
+* `A hasX max 1 B` --> `B X()`
+
  
  ## Hello World Example
  Next, try a [hello world](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) example to get started.
