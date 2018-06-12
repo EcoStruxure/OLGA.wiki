@@ -35,7 +35,7 @@ In case you want to try another ontology make you sure you take a look at this U
 
 ### 2. Create a .Net Framework project
 
-First create a .NetFramework console project.
+First create a .Net console project.
 
 To instantiate an ontology, the following dependencies are required:
 
