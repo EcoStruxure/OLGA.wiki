@@ -150,11 +150,11 @@ IStore _entityStore = StoreFactory.CreateStore("provider=stardog;host=http://loc
 
 Make sure to create a new database in Stardog with the name `DemoExample` then build and start your program.
 
-![Stardog UI to create a new DB](https://github.com/EcoStruxure/OLGA/tree/master/docs/figures/stardogNewDB.png)
+![](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/stardogNewDB.png)
 
 #### c. View Your Instantiated Topology
 Once you run the program, the database will be populated with the created topology as shown in the figure below:
-![Intantiated Ontology](https://github.com/EcoStruxure/OLGA/tree/master/docs/figures/OntologyInstanceInStardo.png)
+![Intantiated Ontology](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/OntologyInstanceInStardog.png)
 
 #### d. Upload your Ontology Model (T-Box)
 
