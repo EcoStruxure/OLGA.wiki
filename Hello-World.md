@@ -252,33 +252,38 @@ LINQ Queries **without Inference** can be executed both:
 
 
 ### 6. Inference with LINQ Queries
-[Inference](https://www.w3.org/standards/semanticweb/inference) allows to extract additional information based on what is already represent it.
+[Inference](https://www.w3.org/standards/semanticweb/inference) allows to extract additional information based on what is already represented.
 
 The Inference mechanism is dependent on the Persistent Store.
 
 * DotNetRDF in memory store provide inference capabilities based on [RDFS](https://www.w3.org/TR/rdf-schema/).
-* Other Triple stores such as Stardog provides inference capabilities based on [OWL](https://www.w3.org/OWL/). [Stardog](https://www.stardog.com) DB supports many flavors of [OWL reasoning](https://www.stardog.com/docs/#_owl_rule_reasoning). 
+* Other Triple stores such as Stardog provides inference capabilities based on [OWL](https://www.w3.org/OWL/). [Stardog](https://www.stardog.com) DB supports many flavors of [OWL reasoning](https://www.stardog.com/docs/#_owl_rule_reasoning).
 
-This step might not work if you are using another Triple Store with non inference support.
+**OWL based inference offers much more than an RDFS based inference**
+
+This step might not work if you are using another Triple Store with non or different inference support.
 
 Trinity ORM supports LINQ to SPARQL generation, in order to invoke inference in queries, the parameter `true` must be set at the `AsQueryable` method.
 
 In the Ontology used in this example, `PhysicalLocation` has two subclasses `Building` and `Floor` as shown in the figure below:
-![PhysicalLocation](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/PhysicalLocation.png)
+
+![](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/PhysicalLocation.png)
 
 The following code snippet is querying for all PhysicalLocation items with inference set to true.
 
 ```csharp
-  private static void QueryPhysicalLocation()
-        {
-            Console.WriteLine("QueryPhysical .. start");
-            var locations = context.AsQueryable<PhysicalLocation>(true).ToList();
-            foreach (PhysicalLocation loc in locations)
-            {
-                Console.WriteLine("Found: " + loc.Name);
-            }
-            Console.WriteLine("QueryPhysical .. done");
-        }
+private static void QueryPhysicalLocation()
+{
+ Console.WriteLine("QueryPhysicalLocation with Inference .. start");
+ var locations = context.AsQueryable<PhysicalLocation>(true).ToList();
+ if (locations.FirstOrDefault() != null)
+ {
+  foreach (PhysicalLocation loc in locations)
+  {
+   Console.WriteLine("    - Found: " + loc.Name);
+  }
+ }
+}
 ```        
 
 The result of the query will return the instances of two floors and a building.
@@ -294,10 +299,12 @@ It is also possible to write SPARQL queries through Trinity and DotNetRDF or at 
 First, the Sparql query:
 ```sql
 Select ?a from <http://www.example.com/>
-{ ?a a<http://www.example.com/PhysicalLocation>. }
+{ 
+ ?a a<http://www.example.com/PhysicalLocation>. 
+}
 ``` 
 
-The SPARQL query can used with the context to execute it as show in line 8 where the inference is set to true. The SPARQL query result returns bindings object as conform to the [SPARQL standard](https://www.w3.org/TR/sparql11-results-json/#select-results-form)
+The SPARQL query can used with the context to execute it as show in line 8 where the inference is set to true. The SPARQL query result returns bindings object conform to the [SPARQL standard](https://www.w3.org/TR/sparql11-results-json/#select-results-form)
 
 ```csharp
 1: private static void QuerySPARQLPhysicalLocation()
@@ -321,9 +328,9 @@ The SPARQL query can used with the context to execute it as show in line 8 where
 ```
 
 The returned results are the three subclasses of `PhysicalLocation`:
-* http://www.example.com/f1
-* http://www.example.com/f2
-* http://www.example.com/b1
+* `http://www.example.com/f1`
+* `http://www.example.com/f2`
+* `http://www.example.com/b1`
 
 
 ### 8. Next
