@@ -105,6 +105,7 @@ Those who contribute over time will be invited to join the project as developers
 * [Mark Stemmler](https://github.com/DarthStem) for his advice regarding C# code generation along with his help with Trinity.
 * [SemioDesk](https://www.semiodesk.com/) Trinity team ([Sebastian](https://github.com/faubulous) and Moritz) for their development effort to extend Trinity in addition to their guidance and support.
 * Brett Leida for his valuable contribution in previous proof of concepts related to ontology development and how to improve developers experience.
+* Stephen Berard for his comments and reviews.
 
 ### How to cite this work
 ```
