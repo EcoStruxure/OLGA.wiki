@@ -24,10 +24,10 @@ OLGA is Java 8 based and relies on Maven to compile the generated code.
 Therefore, the following must be installed:
 * Java 8 (JDK)
 * [Maven](https://maven.apache.org/install.html) with **M2_HOME** must be set as an environment variable name
-* [.Net SDK](https://www.microsoft.com/net/learn/get-started/windows)
+* [.Net SDK](https://www.microsoft.com/net/learn/get-started/windows) for C# libraries build.
 
 ## Compile & Package
-After the prerequisites are installed and M2_home is set, use the following maven command to compile the source code:
+After the prerequisites are installed and the **M2_home** is set, use the following maven command to compile the source code:
 ```console
 mvn clean package
 ```
@@ -46,7 +46,7 @@ java -jar target\OLGA-0.0.3-with-dependencies.jar --code cs --library trinity --
 
 This command will generate a saref-Trinity.dll at the following path:
 
-> `.\OLGA\generated\Saref-dotnetTrinity\bin\Release\net461`
+> `.\OLGA\generated\Saref-dotnetTrinity\bin\Release\netstandard2.0\`
 
 ## Options
 
@@ -55,8 +55,8 @@ OLGA can be configured with the following options:
 | Option    | Argument | Description | Mandatory |
 |-----------|----------|-------------|-----------|
 | --path | path | a folder path to one or more ontology | Mandatory |
-| --code | code label | generated code label: cs, java, or py  | Mandatory |
-| --library | library label | dependency on library: Trinity, RDF4J  | Mandatory |
+| --code | code label | generated code: cs, java, or py  | Mandatory |
+| --library | library label | dependency on a library: Trinity, RDF4J  | Mandatory |
 | --name | ${string} | Desired Generated Library Name | Mandatory |
 | --out | path | a path to output directory | Optional |
 | -preserve | None | relies on the Ontology URI when generating folder structure. When two or more ontologies are given as an input to OLGA it is preferable to use "-preserve" option to avoid overwriting the identical names entities | Optional |
@@ -69,7 +69,7 @@ OLGA is a powerful tool aiming to generate libraries from ontologies. However, s
 
 #### 1. Reserved keywords
 
-The following keywords are reserved in both C# and Java as class, package or namespace name, therefore they cannot be used in the Ontology Model. 
+The following keywords are reserved in both C# and Java as class, package or namespace name, therefore they cannot be used in the Ontology Model. OLGA will detect those keywords and stop the code generation.
 
 These keywords are: 
 
@@ -134,7 +134,7 @@ The Ontology language offers more expressivity than the object oriented model. T
 Currently, OLGA supports these expressions by splitting the union/intersections into several expressions.
 For example, the following expression:
 
-` ComfortSensors measures only (Temperature and Humidity) `
+` ComfortSensors measures only (Temperature or Humidity) `
 
 Will be split into the two expressions and code generated as following:
 
@@ -156,7 +156,7 @@ hier-part   = "//" authority path-abempty
 In simple terms the .Net implementation will transform the following URI:
  `http://www.example.com#MyConcept` to `http://www.example.com/#MyConcept` by adding an extra **/** before **#MyConcept**.
  
- This can cause problems depending whether a persistence triple store will consider both forms the same. If they are not considered the same, SPARQL queries or LINQ queries will not return any result. 
+ This can cause problems depending whether a persistence triple store will consider both forms the same or not. If they are not considered the same, SPARQL queries or LINQ queries will not return any result. 
  
  ## Hello World Example
  Next, try a [hello world](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) example to get started.
