@@ -1,174 +1,140 @@
-# OLGA Developers Guide
+This wiki serves as the primary source of information and documentation for users and developers.
 
-This page contains information for developers on how to extend OLGA. This developers guide is intended for advanced users who want to extend OLGA further and the project developers. If you are new to OLGA you should start with the [User Guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide) before moving onto this guide.
+## Table of Content
+  * [Why? : Enhance Developer Experience](#why----enhance-developer-experience)
+  * [What? : An Ontology Library Generator](#what----an-ontology-library-generator)
+  * [How? : A Model-based Engineering Approach](#how----a-model-based-engineering-approach)
+  * [Current Features](#current-features)
+    + [Trinity](#trinity)
+    + [Coming soon: RDF4J support](#coming-soon--rdf4j-support)
+    + [Supported Ontologies](#supported-ontologies)
+- [Getting Started](#getting-started)
+- [Asking Questions and Reporting Bugs](#asking-questions-and-reporting-bugs)
+- [Pull Requests](#pull-requests)
+- [Acknowledgments](#acknowledgments)
+  * [Developers](#developers)
+  * [Contributors](#contributors)
+  * [How to cite this work](#how-to-cite-this-work)
+  * [Dependencies](#dependencies)
 
-- [OLGA Developers Guide](#olga-developers-guide)
-  * [I. Architecture & Design](#i-architecture---design)
-    + [I) a. Menu](#i--a-menu)
-    + [I) b. Importer](#i--b-importer)
-    + [I) c. Visitor](#i--c-visitor)
-    + [I) d. Internal Model](#i--d-internal-model)
-    + [I) e. Templates](#i--e-templates)
-    + [I) f. Generator](#i--f-generator)
-    + [I) g. Compiler & Packager](#i--g-compiler---packager)
-  * [II. General Coding Information](#ii-general-coding-information)
-    + [II) a. Compiling](#ii--a-compiling)
-    + [II) b. Coding Style](#ii--b-coding-style)
-    + [II) c. Deprecation Policy](#ii--c-deprecation-policy)
-        * [Java](#java)
-        * [C#](#c-)
-        * [Python](#python)
-    + [II) d. Test Environment](#ii--d-test-environment)
+### Why? : Enhance Developer Experience
+1. Reduce friction barrier for developers when working with an ontology model.
+2. Accelerates development of ontology based systems.
+3. Eliminates complexity by providing Object Oriented libraries for developers.
 
-## I. Architecture & Design
-This section depicts the architecture of OLGA. 
+### What? : An Ontology Library Generator
+OLGA is based on a model driven approach taking as input an ontology file expressed in one of the supported W3C supported standards ([RDF](https://www.w3.org/2001/sw/wiki/RDF), [OWL](https://www.w3.org/OWL)) and generating a library conform to the ontology model.
 
-OLGA is a multi-library code generator, it takes four mandatory parameters as input: 
-* Code: java, cs, or py
-* Library: the generated library will depend either on a serializer or a an object relational mapper, such as RDF4J, Trinity
-* Name: Give name by the user for the generated library
-* Path to a folder containing one or more ontologies since an ontology can depend on other ontologies.
+The generated library is then imported and used to programmatically to:
+1. Generate an ontology instance conform to the ontology model.
+2. Query the generated ontology instance by relying on Object Oriented Classes.
 
-Thus, OLGA completes already existing libraries ([RDF4J](http://rdf4j.org/), [Trinity](https://bitbucket.org/semiodesk/trinity), and others).
+### How? : A Model-based Engineering Approach
+OLGA complements existing OWL, RDF serializers such as [RDF4J](http://rdf4j.org/) or RDF Object Relational Mappers such as [Trinity](https://bitbucket.org/semiodesk/trinity), and [RDFAlchemy](http://rdfalchemy.readthedocs.io/en/latest/index.html) in Python by automatically generating compliant code with such libraries. 
 
-The architecture of OLGA is outlined in the figure below:
-![OLGA Architecture](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/OLGA.png)
+OLGA takes as input the following:
+1. One or more Ontology
+2. A parameter indicating the dependency of the generated library.
+	1. Trinity - C#, .Net Standard 2.0
+	2. RDF4J - Java
+	3. DotNetRDF - C#
+	3. RDFAlchemy - Python
 
-The architecture consists of the following modules:
+The output of OLGA is a generated library ready to be used by developers.
 
-### I) a. Menu
-OLGA relies [Apache Commons Cli](https://commons.apache.org/proper/commons-cli/) to support user input for the various options.
+**Published work**
+For more information, please refer to the [OLGA paper](https://github.com/EcoStruxure/OLGA/blob/master/docs/paper/OLGA-Semantics.pdf) presented at SEMANTICS'13- SIS-IoT Workshop, 2017.
 
-### I) b. Importer
-Relies on the [OWL API](https://github.com/owlcs/owlapi) to load into memory one or more ontologies and merges them into one ontology easier to visit.
+### Current Features
+The current version of OLGA supports the following:
 
-### I) c. Visitor
-OLGA implements a visitor pattern to traverse all the elements of a given ontology provided by the Importer. The visitor crosses the following elements: Classes, ObjectProperties, DataProperties, Individuals, Literals, and the various
-axioms to populate the internal model. The visitor module relies on OWL API.
+#### Trinity 
+Code generation compliant with [Trinity](https://bitbucket.org/semiodesk/trinity) ORM
+* Lambda Expressions (LINQ) to SPARQL transformation thanks to Trinity
+* Object Relational Mapping from C# classes to RDF/OWL
+* In Memory Persistence
+* Persistence Database based on DotNetRDF (Stardog, Virtuoso, and others)
+* RDFS In memory Reasoning support
+* OWL Reasoning support for Persistence Triple Stores
 
-### I) d. Internal Model
-The Model allows capturing the ontology information (T-Box) independent of any targeted library or programming language. Separating the model from any targeted implementation offers OLGA a huge flexibility making the support for an additional language or a dependent library simply a matter of adding templates. 
+#### Coming soon: RDF4J support
+The Proof of Concept investigated in the [OLGA paper](https://github.com/EcoStruxure/OLGA/blob/master/docs/paper/OLGA-Semantics.pdf) supported various libraries, we decided to rewrite OLGA and started with Trinity. Other libraries will be added soon such as RDF4J. 
 
-The model is populated by the visitor, consists of a representation layer which captures all the elements of an ontology, it is inspired by the work of [Kalyanpur et al](https://pdfs.semanticscholar.org/5af1/38779ab343a802aa29e93ca96d347f393f7f.pdf).
+#### Supported Ontologies
+OLGA has been tested with the following public ontologies:
+- [x] [Saref](http://ontology.tno.nl/saref.ttl)
+- [x] [OneM2M](http://www.onem2m.org/ontology/Base_Ontology/oneM2M_Base_Ontology-V_3_2_0.owl)
+- [x] [Provenance](https://www.w3.org/TR/prov-o/)
+- [x] [Semantic Sensor Network](https://www.w3.org/TR/vocab-ssn/)
+- [x] [Brick](https://brickschema.org/download/)
+- [x] [Pizza](https://protege.stanford.edu/ontologies/pizza/pizza.owl)
 
-The following figure outline the various elements of the model:
-![](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/OLGAModel.png)
+and many other internal ontologies.
 
-* Class: Each Class can have none (owl:Thing) or multiple super classes populated by the visitor based on the owl:SubClassOf. The namespace, packageName, and className are extracted based on the Class IRI for the code generator.
-A Class may have none or several ObjectProperties. 
+## Getting Started
+To get started with OLGA you may want to check out the following resources:
 
-The visitor populates the following parameters for each ObjectProperty: a restriction type (owl:AllValuesFrom), an optional restriction cardinality (owl:minCardinality), a restriction number associated with the cardinality, a possible one or more characteristic of the property (owl:TransitiveProperty), and an optional expression (owl:UnionOf). 
+* [Home](https://github.com/EcoStruxure/OLGA/wiki/Home) - general information about OLGA
 
-* An ObjectProperty associates the following concepts:
-  * Class-to-Class(es): one or several range classes depending
-on the restriction type and the expression. For example, a
-Building contains Some Floor.
-  * Class-to-Individual(s): one or several range individuals depending on the restriction type and the Expression. For example, a TemperatureMeasure Class hasUnit Degree_Celsius.
-  * Individual-to-Individual: the restriction type, cardinality, expression, and characteristic are not populated by the visitor when an individual is associated to another individual. For example, a Building1 contains Floor1. Only the name parameter is used in the ObjectProperty for the code generation.
+* [User Guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide) - how to use various features of the library
 
-* An Individual is an instance of a class. The visitor fills the namespace and the packageName for the code generator based on its IRI.
+* [Hello World](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) - a hello world example 
 
-* DataProperty is associated with an Individual, the visitor populates only the range (Literal). However, when the DataProperty is associated with a class, the visitor populates in addition to the previous parameters, the restriction type and the restriction cardinality.
+* [Developer Guide](https://github.com/EcoStruxure/OLGA/wiki/Developer-Guide) - how to extend OLGA
 
-### I) e. Templates
-They are arranged by library dependency, a serializer (RDF4J) or ORM (Trinity). Each template contains a
-code snippet written according to a programming language syntax (Java, C#, Python, or others) and holds several information awaiting to be filled from the model such as the imports declaration of packages related to the dependent library, name of the class/interface to be generated. In addition, each of the data and object property will be transformed into a parameter with getter/setter functions. These templates will be loaded in memory by the Generator and
-the code snippets will be completed according to the information populated in the model. OLGA relies on [FreeMarker](https://freemarker.apache.org) as a template engine. The figure below shows a simple example of a template.
 
-```csharp
-namespace ${packageName}
-{
-    <#if Zclass.getLabel()??>
-    <#noautoesc>
-    ${'/// <remarks>'}
-    </#noautoesc>
-    /// Class ${Zclass.getLabel()}
-    <#noautoesc>
-    ${'/// </remarks>'}
-    </#noautoesc>
-    </#if>
-    <#if Zclass.getComments()??>
-    /// <summary>
-    <#list Zclass.getComments()?split("\n") as line>
-    /// ${line}
-    </#list>
-    /// </summary>
-    </#if><#list motherClassList as SuperZClassCurrentElementOfList>
-    /// <inheritdoc cref="I${SuperZClassCurrentElementOfList.getzClassName()}"/>
-    </#list>
-    [GeneratedCode("OLGA Generator", "${OLGAVersion}")]
-    <#assign interfaceName = 'I' + Zclass.getzClassName()/>
-    public<#if generatePartial!false> partial</#if> interface ${interfaceName} ... </#if>
-    { 
-      ... 
-    }
+## Asking Questions and Reporting Bugs
+Bugs and feature requests can be submitted to our [issues list](https://github.com/EcoStruxure/OLGA/issues) on GitHub. When submitting a bug report, please include as much detail as possible code and/or data that reproduces the problem you are reporting will make it much more likely that your issue gets addressed quickly.
+
+## Pull Requests
+We are always pleased to receive pull requests that fix bugs or add features. When fixing a bug, please make sure that it has been reported on the issues list first. If you plan to work on a new feature for OLGA, it would be good to raise that on the issues list before you commit too much time to it.
+
+## Acknowledgments
+OLGA became open source thanks to the support of Schneider Electric and EcoStruxure leadership.
+
+### Developers
+OLGA is developed by the following people:
+* [Charbel El Kaed](https://github.com/charbull) (Architect & Dev)
+* [Andre Ponnouradjane](https://github.com/ponnou) (Dev, 2017-2018)
+* [Alber Tadrous](https://github.com/AlberTadrous) (Dev)
+* [Farruh Kuchimov](https://github.com/farruhkv) (QA)
+
+Those who contribute over time will be invited to join the project as developers.
+
+### Contributors
+* [Mark Stemmler](https://github.com/DarthStem) for his advice regarding C# code generation along with his help with Trinity.
+* [SemioDesk](https://www.semiodesk.com/) Trinity team ([Sebastian Faubel](https://github.com/faubulous) and [Moritz Eberl](https://github.com/meberl) for their development effort to extend Trinity in addition to their guidance and support.
+* Brett Leida for his valuable contribution in previous proof of concepts related to ontology development and how to improve developers experience.
+* Stephen Berard for his comments and reviews.
+
+### How to cite this work
+```
+@inproceedings{Kaed2017AMD,
+  title={A Model Driven Approach Accelerating Ontology-based IoT Applications Development},
+  author={Charbel El Kaed and Andre Ponnouradjane},
+  booktitle={SEMANTICS'13- SIS-IoT Workshop},
+  year={2017}
+}
 ```
 
-### I) f. Generator
-Based on the selected library dependency, adequate templates are loaded into memory to initiate the code generation
-from the populated model. The Generator injects the information from the model into the templates. The separation between the model and the templates provides flexibility and makes supporting an additional library a matter of templates extension. 
+#### Published work
 
-In the case of a selected ORM dependency, each Class and Individual of the ontology will be generated into an interface. In fact, an ORM library provides a factory allowing developers to instantiate the interfaces into objects. OLGA handles multiple inheritance and composition by generating interfaces extending other interfaces. 
+For more info, refer to the [OLGA paper](https://github.com/EcoStruxure/OLGA/blob/master/docs/paper/OLGA-Semantics.pdf) presented at SEMANTICS'13- SIS-IoT Workshop, 2017.
 
-This makes the code generation simpler since only the interfaces need to be generated. Developers will rely on the factory to instantiate their objects based on the generated interfaces, therefore, the ORM’s factory will handle multiple extensions of the interfaces and their declared functions.
+### Dependencies 
+OLGA uses the following 3rd party libraries:
 
-### I) g. Compiler & Packager
-Once the code is injected into the templates, the generator creates files containing the expected code.
-Then, the compilation and packaging phase can start. According to the selected library and its programming language a compiler is loaded. Once the compilation ends successfully, the packaging is triggered to prepare the adequate format (.jar, .dll, .whl, or others).
-
-OLGA relies on the following maven plugins to compile and package:
-* DotNet: [dotnet-maven-plugin](https://github.com/kaspersorensen/dotnet-maven-plugin)
-* Java: [maven-compiler-plugin](https://maven.apache.org/plugins/maven-compiler-plugin/)
-* Python: [exec-maven-plugin](https://www.mojohaus.org/exec-maven-plugin/) requires a working installation of Python on the host.
-
-## II. General Coding Information
-This section covers how to contribute to OLGA and is primarily intended for existing/prospective contributors.
-
-### II) a. Compiling
-Compiling OLGA may be done using Maven only from:
-* Command line
-* IDE (Eclipse or IntelliJ with embedded maven)
-
-### II) b. Coding Style
-We adopt the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) to implement and extend OLGA.
-
-For the generated code, we adopted the following Style Guides:
-* Java: [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
-* C#: [Microsoft Style Guide](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions)
-* Python: [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
-
-
-### II) c. Deprecation Policy
-We follow the [Oracle Deprecation Policy](https://docs.oracle.com/javase/7/docs/technotes/guides/javadoc/deprecation/deprecation.html) for OLGA code.
-
-For the generated code, we adopted the following deprecation policies:
-##### Java
-We follow the [Oracle Policy](https://docs.oracle.com/javase/7/docs/technotes/guides/javadoc/deprecation/deprecation.html)
-
-##### C#
-For C# Our deprecation policy is a very simple three step process.
-* Step 1 - Obsolete but Usable
-Firstly APIs to be removed must be marked with the Obsolete attribute with the boolean parameter set to false such that the code can still be used. The warning message should direct users to alternative/replacement APIs that are available and when we expect to remove the API.
-There must be at least one release where this is present and the change must be noted in the Change Log for that release.
-If the API is included in any documentation on the website it should be updated to indicate that the API is being deprecated or to use the alternative APIs
-
-* Step 2 - Obsolete
-In a release subsequent to the Obsolete attribute having been added the boolean parameter must be set to true so that using this code now results in a compiler error. The warning message may be updated to further clarify alternative/replacement APIs and when we will remove the API.
-Again there must be at least one release where this is present and the change must be noted in the Change Log for that release. Ideally an API should only remain in this state for a single release.
-If the API is included in any documentation on the website it must be updated to indicate that the API is obsolete and documentation is preserved only for historical reference.
-
-* Step 3 - Remove
-The API must be fully removed from the library and this must be noted in the Change Log of the release where this happens.
-Documentation pertaining to this API must be removed or clearly marked as pertaining to an obsolete unsupported API.
-
-##### Python
-Policy To Be Determined 
-
-### II) d. Test Environment
-Our test environment is internal for now, it has 3 levels of tests:
-
-* Level 1: Unit Tests: with JUnit for OLGA
-* Level 2: Generated Code: OLGA generates code from a model, so we need to put in place, tests to make sure the generated code is what is expected to be. 
-* Level 3: Integration with a [TripleStore](stardog.com): this generated code will be used by an application to instantiate an ontology and run queries on an ontology database
-
-So far, Level 1 and part of Level 2 are in place.
+| Library           |	Licenses  |
+|-------------------|-------------|
+| Trinity 			| MIT License |
+| DotNetRDF			| MIT License |
+| commons-cli 		| Apache License, Version 2.0 | 
+| junit 			| Eclipse Public License 1.0 | 
+| owlapi-api 		| Apache License Version 2.0| 
+| commons-lang3 	| Apache License, Version 2.0 | 
+| commons-text 		| Apache License, Version 2.0 | 
+| maven-model 		| Apache License, Version 2.0 | 
+| maven-invoker-plugin | Apache License, Version 2.0 | 
+| evo-inflector 	| Apache License, Version 2.0 | 
+| freemarker		| Apache License, Version 2.0 | 
+| slf4j-api | -  | 
