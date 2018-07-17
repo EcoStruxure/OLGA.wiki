@@ -34,7 +34,7 @@ First, retrieve the [ExampleDemoOntology.owl](https://github.com/EcoStruxure/OLG
 java -jar target/OLGA-0.0.3-with-dependencies.jar --code cs --library trinity --name DemoExample --path docs/example/ExampleDemoOntology.owl --out . 
 ```
 
-**In case of errors, please check the file path format (\ or /) depending on your operation system: Windows, MacOS, Linux.**
+**In case of errors, please check the file path format (\ or /) depending on your operating system: Windows, MacOS, Linux.**
 
 The following sections will go through the steps need to instantiate an ontology, persist it and query it.
 The source code for these steps can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/DemoExample.zip).
