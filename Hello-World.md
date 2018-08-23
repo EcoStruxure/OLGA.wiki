@@ -8,6 +8,15 @@ The generated topology can be in memory, or stored in an RDF persistent store. I
 
 This library can be part of an IoT application, embedded in a commissioning tool or deployed on a system.
 
+## Pre-requisites:
+1. Visual Studio 2017 installed [download](https://www.visualstudio.com/downloads/), you can select community version.
+2. A Java Virtual Machine (version > 1.8) [download JVM 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html)
+3. [Maven](https://maven.apache.org/install.html) with M2_HOME must be set as an environment variable name
+4. Protégé is an open source ontology editor provided by Stanford University. [download Protégé](http://protege.stanford.edu/products.php#desktop-protege).
+5. Stardog DB, we choose Stardog, other stores (can be used but not tested). [download Stardog Community](http://www.stardog.com/)
+6. [DotNet SDK](https://www.microsoft.com/net/learn/get-started/windows) for C# libraries build.
+7. C# minimum coding skills or equivalent.
+
 ## Table of Contents
   * [1. Generate a Library from the Demo Ontology](#1-generate-a-library-from-the-demo-ontology)
   * [2. Create a .Net project](#2-create-a-net-project)
