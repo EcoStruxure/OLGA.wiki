@@ -97,7 +97,7 @@ OLGA is developed by the following people:
 * [Charbel El Kaed](https://github.com/charbull) (Architect & Dev)
 * [Andre Ponnouradjane](https://github.com/ponnou) (Dev, 2017-2018)
 * [Alber Tadrous](https://github.com/AlberTadrous) (Dev)
-* [Farrukh Bek](https://github.com/farruhkv) (QA)
+* [Farruh Kuchimov](https://github.com/farruhkv) (QA)
 
 Those who contribute over time will be invited to join the project as developers.
 
