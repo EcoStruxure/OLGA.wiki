@@ -27,8 +27,16 @@ Welcome to OLGA user guide, this provides an introduction to OLGA and how it can
 OLGA is Java 8 based and relies on Maven to compile the generated code.
 Therefore, the following must be installed:
 * Java 8 (JDK)
-* [Maven](https://maven.apache.org/install.html) with **M2_HOME** must be set as an environment variable name
+* [Maven](https://maven.apache.org/install.html) with a version > 3.5.0
+* **M2_HOME** must be set as an environment variable name
 * [.Net SDK](https://www.microsoft.com/net/learn/get-started/windows) for C# libraries build.
+
+For Python Code generation (optional) **however, the maven build needs to skip the tests (-DskipTests=true)**
+ 1. pip install [twine](https://pypi.python.org/pypi/twine)
+ 2. pip install [wheel](https://pip.pypa.io/en/stable/reference/pip_wheel/)
+ 3. pip install --upgrade setuptools [setuptools](https://pypi.python.org/pypi/setuptools)
+ 4. Download [RDFAlchemy.tar.gz](https://pypi.python.org/pypi/RDFAlchemy/)
+ 5. pip install RDFAlchemy.tar.gz
 
 ## Compile & Package
 After the prerequisites are installed and the **M2_home** is set, use the following maven command to compile the source code:
