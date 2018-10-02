@@ -52,3 +52,65 @@ Once added, run `mvn clean`, your project will add the dependency
 ### 4. Instantiate the Ontology Model
 The generated library `demoexample-RDF4J-XXX.jar` contains already the generated interfaces, classes with their annotations. Therefore, the instantiation can take place:
 
+```java
+public static void createTopology()
+{
+ String ns = "http://www.example.com#";
+ //Create a floor 1
+ IFloor floor1 = new Floor(ns, "f1");
+ floor1.setName("floor 1");
+
+ //Create a floor 2
+ Floor floor2 = new Floor(ns, "f2");
+ floor2.setName("floor 2");
+
+ //Create a Building 1
+ Building building1 = new Building(ns, "b1");
+ building1.setDescription("North face Building");
+ building1.setName("b1");
+ building1.addFloors(floor1); //add floor 1
+ building1.addFloors(floor2);
+
+ //Create a Temperature measurement
+ ITemperature temp1 = new Temperature(ns, "t1");
+ temp1.setDescription("this is indoor temperature");
+ ITemperatureUnit celsius = new TemperatureUnit(ns, "Celsius");
+ temp1.addUnitOfMeasure(celsius);
+ temp1.setName("temp1");
+ temp1.setTimeStamp((new Date()));
+ temp1.setValue(32);
+
+ //Create a Temperature Sensor
+ ISensor temperatureSensor = new Sensor(ns, "s1");
+ temperatureSensor.setDescription("This is sensor s1");
+ temperatureSensor.setName("TempSensor1");
+ temperatureSensor.addMeasures(temp1);
+ temperatureSensor.addPhysicalLocation(floor1);
+
+ //Create a Humidity measurement
+ IHumidity humidity1 = new Humidity(ns, "h1");
+ humidity1.setDescription("this is indoor humidity");
+ IUnitOfMeasure relativeHumidity = new HumidityUnit(ns, "relativeHumidity");
+ humidity1.addUnitOfMeasure(relativeHumidity);
+ humidity1.setName("h1");
+ humidity1.setTimeStamp((new Date()));
+ humidity1.setValue(64);
+
+ //Create a Humidity Sensor
+ ISensor humiditySensor = new Sensor(ns, "hum1");
+ humiditySensor.setDescription("This is humidity sensor 1");
+ humiditySensor.setName("hum1");
+ humiditySensor.addMeasures(humidity1);
+ humiditySensor.addPhysicalLocation(floor2);
+}
+```
+
+### 5. Serialize
+The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file which can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdf4jExample/demoExample.ttl).
+
+```java
+public static void serialize()
+{
+ Rio.write(GLOBAL.model, System.out, RDFFormat.TURTLE);
+}
+```
