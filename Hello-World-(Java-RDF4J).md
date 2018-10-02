@@ -21,7 +21,7 @@ java -jar OLGA-Cli/target/OLGA-Cli-0.0.4-with-dependencies.jar --code java --lib
 **In case of errors, please check the file path format (\ or /) depending on your operating system: Windows, MacOS, Linux.**
 
 The following sections will go through the steps need to instantiate an ontology, and serialize it in a file.
-The source code for these steps can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/DemoExample-Java.zip).
+The source code for these steps can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdf4jExample/Source_demoExample.zip).
 
 In case you want to try another ontology make you sure you take a look at the URI Normalization at the user guide section.
 
