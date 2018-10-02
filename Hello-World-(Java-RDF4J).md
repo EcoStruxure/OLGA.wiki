@@ -24,15 +24,7 @@ The following sections will go through the steps need to instantiate an ontology
 The source code for these steps can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdf4jExample/Source_demoExample.zip).
 
 
-### 2. Install The Generated library 
-This step allows installing the generated jar in your local repository (.m2) for use in your builds.
-
-Please make sure to execute the following command at the generated code folder. Make sure to update ${YourVersion} in the command line below.
-```console
-mvn install:install-file -Dfile=target\demoexample-RDF4J-YourVersion.jar -DpomFile=pom.xml
-```
-
-### 3. Create a Maven project in your Java IDE
+### 2. Create a Maven project in your Java IDE
 1. Create an empty Maven project in your Java IDE
 2. One created, open the pom.xml and add the dependency of the demoExample as follows:
 ```xml
@@ -48,7 +40,7 @@ mvn install:install-file -Dfile=target\demoexample-RDF4J-YourVersion.jar -DpomFi
 Once added, run `mvn clean`, your project will add the dependency 
 ![](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/RDF4J-dependency.JPG)
 
-### 4. Instantiate the Ontology Model
+### 3. Instantiate the Ontology Model
 The generated library `demoexample-RDF4J-XXX.jar` contains already the generated interfaces, classes with their annotations. Therefore, the instantiation can take place:
 
 ```java
@@ -104,7 +96,7 @@ public static void createTopology()
 }
 ```
 
-### 5. Serialize
+### 4. Serialize
 The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file which can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdf4jExample/demoExample.ttl).
 
 ```java
@@ -114,7 +106,7 @@ public static void serialize()
 }
 ```
 
-### 6. Get some objects
+### 5. Get some objects
 
 In the C# code generation example [LINQ Queries](https://github.com/EcoStruxure/OLGA/wiki/Hello-World#5-linq-queries), some high level queries based on LINQ were used to retrieve instantiated objects.
 However, the RDF4J library is low level oriented where statements and triples are used. Therefore, OLGA generates high level methods to retrieve objects such as:
