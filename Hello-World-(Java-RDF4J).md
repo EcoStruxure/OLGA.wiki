@@ -114,3 +114,18 @@ public static void serialize()
  Rio.write(GLOBAL.model, System.out, RDFFormat.TURTLE);
 }
 ```
+
+### 6. Get some objects
+
+In the C# code generation example [LINQ Queries](https://github.com/EcoStruxure/OLGA/wiki/Hello-World#5-linq-queries), some high level queries based on LINQ were used to retrieve instantiated objects.
+However, the RDF4J library is low level oriented where statements and triples are used. Therefore, OLGA generates high level methods to retrieve objects such as:
+```java
+public static void printAllFloors()
+{
+ Set<IFloor> floors = Floor.getAllFloorsObjectsCreated();
+ for(IFloor floor : floors)
+ {
+  System.out.println(floor.getName());
+ }
+}
+```
