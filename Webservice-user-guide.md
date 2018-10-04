@@ -2,7 +2,7 @@
 Go to the folder where all the modules are: OLGAAsAService/OLGA and you can compile and package the webservice from there:
 ```console
 cd /path/to/OLGAAsAService/OLGA
-mvn –-projects OLGA-Core,OLGA-Ws clean install
+mvn --projects OLGA-Core,OLGA-Ws clean install
 ```
 # Run the webservice
 The above commands generate the OLGA Webservice .jar in the folder target inside the module OLGA-Ws, to run the webservice with its default parameter do as follow:
