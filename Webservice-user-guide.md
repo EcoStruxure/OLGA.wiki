@@ -6,7 +6,7 @@ Go to the folder where all the modules are: OLGAAsAService/OLGA and you can comp
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install
 ```
-Grab a coffee, stretch your legs, this will take some time. Or skip the tests :
+Grab a coffee, stretch your legs, this will take some time... Or skip the tests :
 ```console
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install -DskipTests
