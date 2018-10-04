@@ -1,10 +1,12 @@
-# Compile and package the Webservice
+# Webservice User Guide 
+
+## Compile and package the Webservice
 Go to the folder where all the modules are: OLGAAsAService/OLGA and you can compile and package the webservice from there:
 ```console
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install
 ```
-# Run the webservice
+## Run the webservice
 The above commands generate the OLGA Webservice .jar in the folder target inside the module OLGA-Ws, to run the webservice with its default parameter do as follow:
 ```console
 cd OLGA-Ws/target
@@ -17,10 +19,10 @@ echo "server.port=${port}" > application.properties
 java -jar ./OLGA-Ws-0.0.4-with-dependencies.jar application.properties
 ```
 The service is now running on port ${port}.
-# Use the webservice
+## Use the webservice
 To demonstrate how to use OLGA Webservice, we will overlook two options: with Postman, with Java Code.
 Start the webservice.
-## Postman:
+### Postman:
 If Postman is not installed on your machine download it from [here](https://www.getpostman.com/apps).
 Download the json file called TOFILL.json with the three examples query from [docs folder](https://github.com/EcoStruxure/OLGA/tree/master/docs).
 Once postman is downloaded and installed and the json file is downloaded, open postman and go to File > Import (or hit ctrl + O) and open TOFILL.json.
@@ -31,5 +33,5 @@ You have now imported a collection of three request:
 
 Tip : To download the generated zip file use send and download by clicking on the arrow beside the send button.
 
-## Java Code :
+### Java Code :
 You can find in the [example folder](https://github.com/EcoStruxure/OLGA/tree/master/docs/example) a [zip file](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/DemoExample.zip) that contains sample java code to use the webservice. Unzip the file and open it from your favorite IDE.
