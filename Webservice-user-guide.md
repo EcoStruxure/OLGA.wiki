@@ -34,4 +34,4 @@ You have now imported a collection of three request:
 Tip : To download the generated zip file use send and download by clicking on the arrow beside the send button.
 
 ### Java Code :
-You can find in the [example folder](https://github.com/EcoStruxure/OLGA/tree/master/docs/example) a [zip file](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/DemoExample.zip) that contains sample java code to use the webservice. Unzip the file and open it from your favorite IDE.
+You can find in the [example folder](https://github.com/EcoStruxure/OLGA/tree/master/docs/example) a [zip file](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/DemoExample.zip) that contains sample java code to use the webservice. Unzip the file and open the project from your favorite IDE.
