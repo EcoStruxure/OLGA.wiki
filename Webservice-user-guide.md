@@ -6,6 +6,11 @@ Go to the folder where all the modules are: OLGAAsAService/OLGA and you can comp
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install
 ```
+Grab a coffee, stretch your legs, this will take some time. Or skip the tests :
+```console
+cd /path/to/OLGAAsAService/OLGA
+mvn --projects OLGA-Core,OLGA-Ws clean install -DskipTests
+```
 ## Run the webservice
 The above commands generate the OLGA Webservice .jar in the folder target inside the module OLGA-Ws, to run the webservice with its default parameter do as follow:
 ```console
