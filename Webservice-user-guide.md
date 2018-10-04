@@ -27,7 +27,7 @@ If Postman is not installed on your machine download it from [here](https://www.
 Download the json file called TOFILL.json with the three examples query from [docs folder](https://github.com/EcoStruxure/OLGA/tree/master/docs).
 Once postman is downloaded and installed and the json file is downloaded, open postman and go to File > Import (or hit ctrl + O) and open TOFILL.json.
 You have now imported a collection of three request:
-*	Generate simple library: will send a simple ontology to the server for a library to be generated, if you look at the url you will see that the server will generate csharp code (code=cs) relying on the library trinity (library=trinity), feel free to add other options like skip compilation (skipCompile=true), refer to the [user guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide) to see the complete list of options. 
+*	Generate simple library: will send a simple ontology to the server for a library to be generated, if you look at the url you will see that the server will generate csharp code (code=cs) relying on the library trinity (library=trinity), feel free to add other options like skip compilation (skipCompile=true), refer to the [user guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide#options) to see the complete list of options. 
 *	Admin collect: will get the logs gathered during the life of the server that is running
 *	Admin clear: will get rid of the logs that were gathered before the day that the request is issued
 
