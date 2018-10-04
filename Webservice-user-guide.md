@@ -13,7 +13,7 @@ java -jar ./OLGA-Ws-0.0.4-with-dependencies.jar
 The webservice is now running on port 9090, and is reachable at http://localhost:9090/Ontology/OLGAsaas/1.0.0/1.0.
 If you want to run the service on another port, create an application.properties file and specify your port ${port} as follow:
 ```console
-echo “server.port=${port}” > application.properties
+echo "server.port=${port}" > application.properties
 java -jar ./OLGA-Ws-0.0.4-with-dependencies.jar application.properties
 ```
 The service is now running on port ${port}.
