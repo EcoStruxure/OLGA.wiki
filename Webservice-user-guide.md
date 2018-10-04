@@ -1,7 +1,7 @@
 # Webservice User Guide 
 
 ## Compile and package the Webservice
-Go to the folder where all the modules are: OLGAAsAService/OLGA and you can compile and package the webservice from there:
+Open a console and navigate to the folder where all the modules are: OLGAAsAService/OLGA and you can compile and package the webservice from there:
 ```console
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install
