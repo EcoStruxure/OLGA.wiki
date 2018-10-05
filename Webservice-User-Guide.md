@@ -28,7 +28,7 @@ To demonstrate how to use OLGA Webservice, we will overlook two options: with Po
 Start the webservice.
 ### Postman:
 If Postman is not installed on your machine download it from [here](https://www.getpostman.com/apps).
-Download this [json file](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/OLGA%20As%20A%20Service.Example.json) with three examples.
+Download this [json file](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/OLGA%20As%20A%20Service.Example.json) (called OLGA As A Service.Example.json) with three examples.
 Once postman is downloaded and installed and the json file is downloaded, open postman and go to File > Import (or hit ctrl + O) and open OLGA As A Service.Example.json.
 You have now imported a collection of three request:
 *	Generate simple library: will send a simple ontology to the server for a library to be generated, if you look at the url you will see that the server will generate csharp code (code=cs) relying on the library trinity (library=trinity), feel free to add other options like skip compilation (skipCompile=true), refer to the [user guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide#options) to see the complete list of options. 
