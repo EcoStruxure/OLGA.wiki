@@ -10,7 +10,7 @@ In this example, we will go through the instantiation of an ontology model (clas
 4. [Maven](https://maven.apache.org/install.html) with version > 3.5.0
 5. M2_HOME must be set as an environment variable name
 6. Protégé is an open source ontology editor provided by Stanford University. [download Protégé](http://protege.stanford.edu/products.php#desktop-protege).
-7. [Python](https://www.python.org/downloads/) with (version > 3) installed
+7. [Python](https://www.python.org/downloads/) with (version == 2.7) installed, RDFAlchemy is still not python 3 compliant. 
 8. [Pip](https://pip.pypa.io/en/stable/installing/) installed
 9. pip install [twine](https://pypi.python.org/pypi/twine)
 10. pip install [wheel](https://pip.pypa.io/en/stable/reference/pip_wheel/)
