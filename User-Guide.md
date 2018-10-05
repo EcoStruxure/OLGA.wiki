@@ -32,11 +32,16 @@ Therefore, the following must be installed:
 * [.Net SDK](https://www.microsoft.com/net/learn/get-started/windows) for C# libraries build.
 
 For Python Code generation (optional) **however, the maven build needs to skip the tests (-DskipTests=true)**
- 1. pip install [twine](https://pypi.python.org/pypi/twine)
- 2. pip install [wheel](https://pip.pypa.io/en/stable/reference/pip_wheel/)
- 3. pip install --upgrade setuptools [setuptools](https://pypi.python.org/pypi/setuptools)
- 4. Download [RDFAlchemy.tar.gz](https://pypi.python.org/pypi/RDFAlchemy/)
- 5. pip install RDFAlchemy.tar.gz
+1. [Python](https://www.python.org/downloads/) with (version == 2.7) installed, RDFAlchemy is still not python 3 compliant. 
+2. [Pip](https://pip.pypa.io/en/stable/installing/) installed
+3. pip install [twine](https://pypi.python.org/pypi/twine)
+4. pip install [wheel](https://pip.pypa.io/en/stable/reference/pip_wheel/)
+5. pip install --upgrade setuptools [setuptools](https://pypi.python.org/pypi/setuptools)
+6. Download [RDFAlchemy.tar.gz](https://pypi.python.org/pypi/RDFAlchemy/) and pip install RDFAlchemy.tar.gz.
+
+    Or download the source code from [RDFAlchemy github](https://github.com/gjhiggins/RDFAlchemy) and install it ```python setup.py install```
+
+[RDFAchemy](https://github.com/gjhiggins/RDFAlchemy) is a Python based serializer, it is an extension for RDFAlchemy. It is very easy to use. It relies on code decoration.
 
 ## Compile & Package
 After the prerequisites are installed and the **M2_home** is set, use the following maven command to compile the source code:
