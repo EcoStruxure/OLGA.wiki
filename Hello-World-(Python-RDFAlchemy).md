@@ -42,11 +42,15 @@ pip install ${yourGenerationFolder}\DemoExample-0.0.1a1-py2.py3-none-any.whl
 The generated library `demoexample-XXX.whl` contains already the generated interfaces, classes with their annotations. Therefore, the instantiation can take place:
 ```Python
 from Simple.Rdf.Model.Floor import Floor
-from Simple.Rdf.Model.Room import Room
+from Simple.Rdf.Model.Humidity import Humidity
+from Simple.Rdf.Model.HumidityUnit import HumidityUnit
 from Simple.Rdf.Model.Sensor import Sensor
+from Simple.Rdf.Model.Temperature import Temperature
+from simple.Simple.Rdf.Model.Building import Building
+from simple.Simple.Rdf.Model.TemperatureUnit import TemperatureUnit
 from rdflib import Namespace, Graph, URIRef
 from rdfalchemy.rdfSubject import rdfSubject
-from simple.Simple.Rdf.Model.Building import Building
+
 
 if __name__ == '__main__':
     g = rdfSubject.db = Graph()
@@ -63,24 +67,36 @@ if __name__ == '__main__':
     building1.setName = "b1"
     building1.addFloors(floor1)
     building1.addFloors(floor2)
-    building1.setName = "b1"
+
+    temp1 = Temperature(URIRef(ns + "t1"))
+    temp1.setDescription = "this is indoor temperature"
+
+    celsius = TemperatureUnit(URIRef(ns + "Celsius"))
+
+    temp1.addUnitOfMeasure(celsius)
+    temp1.setName = "temp1"
+    temp1.setValue = 32
 
     temperatureSensor = Sensor(URIRef(ns + "s1"))
     temperatureSensor.setDescription = "This is sensor s1"
     temperatureSensor.setName = "TempSensor1"
+    temperatureSensor.addMeasures(temp1)
+    temperatureSensor.addPhysicalLocation(floor1)
 
-    humiditySensor = Sensor(URIRef(ns + "hum1"))
+    humidity1 = Humidity(URIRef(ns + "hum1"))
+    humidity1.setDescription = "this is indoor humidity"
+    relativeHumidity = HumidityUnit(URIRef(ns, "relativeHumidity"))
+    humidity1.addUnitOfMeasure(relativeHumidity)
+    humidity1.setName = "h1"
+    humidity1.setValue = 64
+
+    humiditySensor = Sensor(URIRef(ns, "hum1"))
     humiditySensor.setDescription = "This is humidity sensor 1"
     humiditySensor.setName = "hum1"
+    humiditySensor.addMeasures(humidity1)
+    humiditySensor.addPhysicalLocation(floor2)
 
-    room1 = Room(URIRef(ns + "r1"))
-    room1.setName = "room1"
-    room1.setDescription = "first room"
-
-    room2 = Room(URIRef(ns + "r2"))
-    room2.setName = "room2"
-    room2.setDescription = "second room"
-```
+    g.serialize(destination='./output.ttl', format='turtle')```
 
 ### 4. Serialize
 The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file.
