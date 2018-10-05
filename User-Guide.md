@@ -5,6 +5,7 @@ Welcome to OLGA user guide, this provides an introduction to OLGA and how it can
 
 ## Table Of Content
 * [Prerequisite](#prerequisite)
+  * [Modules](#modules)
   * [Compile & Package](#compile---package)
   * [Run](#run)
   * [Options](#options)
@@ -43,27 +44,66 @@ For Python Code generation (optional) **however, the maven build needs to skip t
 
 [RDFAchemy](https://github.com/gjhiggins/RDFAlchemy) is a Python based serializer, it is an extension for RDFAlchemy. It is very easy to use. It relies on code decoration.
 
+## Modules
+OLGA is composed of three modules as shown in the figure below.
+
+![OLGA Modules](https://github.com/EcoStruxure/OLGA/blob/master/docs/figures/OLGAasAServiceArch.png)
+
+* OLGA Core: is the main module of OLGA which contains all the interfaces and implementations
+* OLGA CLI: is the CLI module which allows OLGA-Core to be invoked through a command line interface
+* OLGA WS: is the WebService REST module which allows OLGA-Core to be invoked through a REST call
+
 ## Compile & Package
-After the prerequisites are installed and the **M2_home** is set, use the following maven command to compile the source code:
+After the prerequisites are installed and the **M2_home** is set, it is now possible to compile OLGA either to be called from a WebService or from a CLI.
+
+Use the following maven command to compile the source code for OLGA to be invoked from a **CLI**:
 ```console
-mvn clean package
+mvn clean install --projects OLGA-Core,OLGA-Cli
 ```
 To skip the tests, use the following command:
 ```console
-mvn clean package -DskipTests=true
+mvn clean install --projects OLGA-Core,OLGA-Cli -DskipTests=true
 ```
+Use the following maven command to compile the source code for OLGA to be invoked from a **REST Call**:
+```console
+mvn clean install --projects OLGA-Core,OLGA-Ws
+```
+To skip the tests, use the following command:
+```console
+mvn clean install --projects OLGA-Core,OLGA-Ws -DskipTests=true
+```
+
+
 
 ##  Run
 The previous phase packages the dependencies in a single jar ready to be used to start generating libraries from ontology files.
  
-The following command generates a library from [Saref](http://ontology.tno.nl/saref.ttl) ontology:
+The following command invokes OLGA from a CLI and generates a library from [Saref](http://ontology.tno.nl/saref.ttl) ontology:
 ```console
-java -jar target\OLGA-0.0.4-with-dependencies.jar --code cs --library trinity --name Saref --path .\src\test\resources\saref\
+java -jar OLGA-Cli\target\OLGA-0.0.4-with-dependencies.jar --code cs --library trinity --name Saref --path .\src\test\resources\saref\
 ``` 
 
 This command will generate a saref-Trinity.dll at the following path:
 
-> `.\OLGA\generated\Saref-dotnetTrinity\bin\Release\netstandard2.0\`
+> `${yourPath}\generated\Saref-dotnetTrinity\bin\Release\netstandard2.0\`
+
+On the other hand when the user wants to run it as web service, the jar file in OLGA-Ws/target needs to be executed.
+To interact with this server by sending a REST POST request such as:
+```REST
+{Domain}/Ontology/OLGAsaas/1.0.0/1.0/generate?code=cs&name=Saref&library=trinity&preserve=true&version=0.0.3&partial=true
+```
+More information about the WebService module usage can be found [https://github.com/EcoStruxure/OLGA/wiki/Webservice-User-Guide](here)
+
+### Build An Container Image for Any Module
+OLGA uses Google Container Tool called "JIB" which makes the containerization of any module like a breeze, just we have to add our image hub info in configuration clause under JIB plug in pom.xml and run mvn command [https://github.com/GoogleContainerTools/jib/blob/master/jib-maven-plugin/README.md].
+
+<configuration>
+	<to>
+		<image>MyImage</image>
+	</to>
+</configuration>
+
+or we can generate the image locally as .tar file by running this command "mvn compile jib
 
 ## Options
 
