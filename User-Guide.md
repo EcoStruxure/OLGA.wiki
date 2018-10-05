@@ -58,7 +58,7 @@ The previous phase packages the dependencies in a single jar ready to be used to
  
 The following command generates a library from [Saref](http://ontology.tno.nl/saref.ttl) ontology:
 ```console
-java -jar target\OLGA-0.0.3-with-dependencies.jar --code cs --library trinity --name Saref --path .\src\test\resources\saref\
+java -jar target\OLGA-0.0.4-with-dependencies.jar --code cs --library trinity --name Saref --path .\src\test\resources\saref\
 ``` 
 
 This command will generate a saref-Trinity.dll at the following path:
