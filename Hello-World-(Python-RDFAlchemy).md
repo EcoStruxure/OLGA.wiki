@@ -97,9 +97,9 @@ if __name__ == '__main__':
     humiditySensor.addPhysicalLocation(floor2)
 
     g.serialize(destination='./output.ttl', format='turtle')```
-
+```
 ### 4. Serialize
-The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file.
+The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file which can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdfAlchemy/demoExampleOutput.ttl).
 
 ```Python
  ## this 'g' is the rdfSubject.db which be created in the previous code snippet 
