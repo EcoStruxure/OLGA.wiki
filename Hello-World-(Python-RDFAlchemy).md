@@ -41,6 +41,9 @@ pip install ${yourGenerationFolder}\DemoExample-0.0.1a1-py2.py3-none-any.whl
 ### 3. Instantiate the Ontology Model
 The generated library `demoexample-XXX.whl` contains already the generated interfaces, classes with their annotations. Therefore, the instantiation can take place:
 ```Python
+import datetime
+import time
+
 from Simple.Rdf.Model.Floor import Floor
 from Simple.Rdf.Model.Humidity import Humidity
 from Simple.Rdf.Model.HumidityUnit import HumidityUnit
@@ -55,6 +58,7 @@ from rdfalchemy.rdfSubject import rdfSubject
 if __name__ == '__main__':
     g = rdfSubject.db = Graph()
     ns = Namespace("http://www.example.com/ex/")
+    ts = time.time()
 
     floor1 = Floor(URIRef(ns + "f1"))
     floor1.setName = "floor 1"
@@ -75,6 +79,7 @@ if __name__ == '__main__':
 
     temp1.addUnitOfMeasure(celsius)
     temp1.setName = "temp1"
+    temp1.setTimeStamp = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
     temp1.setValue = 32
 
     temperatureSensor = Sensor(URIRef(ns + "s1"))
@@ -88,6 +93,7 @@ if __name__ == '__main__':
     relativeHumidity = HumidityUnit(URIRef(ns, "relativeHumidity"))
     humidity1.addUnitOfMeasure(relativeHumidity)
     humidity1.setName = "h1"
+    humidity1.setTimeStamp = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M:%S')
     humidity1.setValue = 64
 
     humiditySensor = Sensor(URIRef(ns, "hum1"))
@@ -95,8 +101,6 @@ if __name__ == '__main__':
     humiditySensor.setName = "hum1"
     humiditySensor.addMeasures(humidity1)
     humiditySensor.addPhysicalLocation(floor2)
-
-    g.serialize(destination='./output.ttl', format='turtle')```
 ```
 ### 4. Serialize
 The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file which can be found [here](https://github.com/EcoStruxure/OLGA/blob/master/docs/rdfAlchemy/demoExampleOutput.ttl).
