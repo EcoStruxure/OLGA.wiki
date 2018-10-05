@@ -57,8 +57,16 @@ Code generation compliant with [Trinity](https://bitbucket.org/semiodesk/trinity
 * RDFS In memory Reasoning support
 * OWL Reasoning support for Persistence Triple Stores
 
-#### Coming soon: RDF4J support
-The Proof of Concept investigated in the [OLGA paper](https://github.com/EcoStruxure/OLGA/blob/master/docs/paper/OLGA-Semantics.pdf) supported various libraries, we decided to rewrite OLGA and started with Trinity. Other libraries will be added soon such as RDF4J. 
+#### RDF4J
+Code generation compliant with [RDF4J](http://rdf4j.org/)
+* Java Class generation used to produce standard RDF/OWL A-Box.
+* RDFS In memory Reasoning support based on RDF4J
+* Object getters
+
+#### RDFAlchemy
+Code generation compliant with [RDFAlchemy](https://github.com/gjhiggins/RDFAlchemy)
+* Python Modules generation used to produce standard RDF/OWL A-Box.
+* RDFS In memory Reasoning support based on RDFAlchemy
 
 #### Supported Ontologies
 OLGA has been tested with the following public ontologies:
@@ -68,6 +76,8 @@ OLGA has been tested with the following public ontologies:
 - [x] [Semantic Sensor Network](https://www.w3.org/TR/vocab-ssn/)
 - [x] [Brick](https://brickschema.org/download/)
 - [x] [Pizza](https://protege.stanford.edu/ontologies/pizza/pizza.owl)
+- [x] [Fiesta-IoT](https://lov.linkeddata.es/dataset/lov/vocabs/fiesta-iot)
+- [x] [M3-Lite](http://sensormeasurement.appspot.com/ont/m3/m3-lite.owl)
 
 and many other internal ontologies.
 
@@ -78,7 +88,10 @@ To get started with OLGA you may want to check out the following resources:
 
 * [User Guide](https://github.com/EcoStruxure/OLGA/wiki/User-Guide) - how to use various features of the library
 
-* [Hello World](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) - a hello world example 
+* [Hello World C#](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) - a hello world example in C# (the most advanced in features)
+* [Hello World Java](https://github.com/EcoStruxure/OLGA/wiki/Hello-World-(Java-RDF4J)) - a hello world example in Java
+* [Hello World Python](https://github.com/EcoStruxure/OLGA/wiki/Hello-World-(Python-RDFAlchemy)) - a hello world example in Python
+
 
 * [Developer Guide](https://github.com/EcoStruxure/OLGA/wiki/Developer-Guide) - how to extend OLGA
 
@@ -97,6 +110,7 @@ OLGA is developed by the following people:
 * [Charbel El Kaed](https://github.com/charbull) (Architect & Dev)
 * [Andre Ponnouradjane](https://github.com/ponnou) (Dev, 2017-2018)
 * [Alber Tadrous](https://github.com/AlberTadrous) (Dev)
+* [Alexis Radisson](https://github.com/radissoa) (QA)
 * [Farruh Kuchimov](https://github.com/farruhkv) (QA)
 
 Those who contribute over time will be invited to join the project as developers.
