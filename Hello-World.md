@@ -40,7 +40,7 @@ This library can be part of an IoT application, embedded in a commissioning tool
 First, retrieve the [ExampleDemoOntology.owl](https://github.com/EcoStruxure/OLGA/blob/master/docs/example/ExampleDemoOntology.owl) and generate a library to a given ${Path Of Your Choice} or "." for the current directory:
 
 ```console
-java -jar target/OLGA-0.0.3-with-dependencies.jar --code cs --library trinity --name DemoExample --path docs/example/ExampleDemoOntology.owl --out . 
+java -jar target/OLGA-0.0.4-with-dependencies.jar --code cs --library trinity --name DemoExample --path docs/example/ExampleDemoOntology.owl --out . 
 ```
 
 **In case of errors, please check the file path format (\ or /) depending on your operating system: Windows, MacOS, Linux.**
