@@ -6,7 +6,8 @@ This wiki serves as the primary source of information and documentation for user
   * [How? : A Model-based Engineering Approach](#how----a-model-based-engineering-approach)
   * [Current Features](#current-features)
     + [Trinity](#trinity)
-    + [Coming soon: RDF4J support](#coming-soon--rdf4j-support)
+    + [RDF4J](#rdf4j)
+    + [RDFAlchemy](#RDFAlchemy)
     + [Supported Ontologies](#supported-ontologies)
 - [Getting Started](#getting-started)
 - [Asking Questions and Reporting Bugs](#asking-questions-and-reporting-bugs)
@@ -91,9 +92,8 @@ To get started with OLGA you may want to check out the following resources:
 * [Hello World C#](https://github.com/EcoStruxure/OLGA/wiki/Hello-World) - a hello world example in C# (the most advanced in features)
 * [Hello World Java](https://github.com/EcoStruxure/OLGA/wiki/Hello-World-(Java-RDF4J)) - a hello world example in Java
 * [Hello World Python](https://github.com/EcoStruxure/OLGA/wiki/Hello-World-(Python-RDFAlchemy)) - a hello world example in Python
-
-
 * [Developer Guide](https://github.com/EcoStruxure/OLGA/wiki/Developer-Guide) - how to extend OLGA
+* [Webservice User Guide] (https://github.com/EcoStruxure/OLGA/wiki/Webservice-User-Guide) - how to use OLGA through a WebService
 
 
 ## Asking Questions and Reporting Bugs
