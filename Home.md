@@ -7,7 +7,7 @@ This wiki serves as the primary source of information and documentation for user
   * [Current Features](#current-features)
     + [Trinity](#trinity)
     + [RDF4J](#rdf4j)
-    + [RDFAlchemy](#RDFAlchemy)
+    + [RDFAlchemy](#rdfalchemy)
     + [Supported Ontologies](#supported-ontologies)
 - [Getting Started](#getting-started)
 - [Asking Questions and Reporting Bugs](#asking-questions-and-reporting-bugs)
