@@ -41,4 +41,51 @@ pip install ${yourGenerationFolder}\DemoExample-0.0.1a1-py2.py3-none-any.whl
 ### 3. Instantiate the Ontology Model
 The generated library `demoexample-XXX.whl` contains already the generated interfaces, classes with their annotations. Therefore, the instantiation can take place:
 ```Python
+from Simple.Rdf.Model.Floor import Floor
+from Simple.Rdf.Model.Room import Room
+from Simple.Rdf.Model.Sensor import Sensor
+from rdflib import Namespace, Graph, URIRef
+from rdfalchemy.rdfSubject import rdfSubject
+from simple.Simple.Rdf.Model.Building import Building
+
+if __name__ == '__main__':
+    g = rdfSubject.db = Graph()
+    ns = Namespace("http://www.example.com/ex/")
+
+    floor1 = Floor(URIRef(ns + "f1"))
+    floor1.setName = "floor 1"
+
+    floor2 = Floor(URIRef(ns + "f2"))
+    floor2.setName = "floor 2"
+
+    building1 = Building(URIRef(ns + "b1"))
+    building1.setDescription = "North face Building"
+    building1.setName = "b1"
+    building1.addFloors(floor1)
+    building1.addFloors(floor2)
+    building1.setName = "b1"
+
+    temperatureSensor = Sensor(URIRef(ns + "s1"))
+    temperatureSensor.setDescription = "This is sensor s1"
+    temperatureSensor.setName = "TempSensor1"
+
+    humiditySensor = Sensor(URIRef(ns + "hum1"))
+    humiditySensor.setDescription = "This is humidity sensor 1"
+    humiditySensor.setName = "hum1"
+
+    room1 = Room(URIRef(ns + "r1"))
+    room1.setName = "room1"
+    room1.setDescription = "first room"
+
+    room2 = Room(URIRef(ns + "r2"))
+    room2.setName = "room2"
+    room2.setDescription = "second room"
+```
+
+### 4. Serialize
+The output of the topology (ontology instances) can be serialized and saved in a jsonld file. The following, code snippet, serializes the content in an rdf file.
+
+```Python
+ ## this 'g' is the rdfSubject.db which be created in the previous code snippet 
+ g.serialize(destination='./output.ttl', format='turtle')
 ```
