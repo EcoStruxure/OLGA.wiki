@@ -95,22 +95,26 @@ To interact with this server by sending a REST POST request such as:
 More information about the WebService module usage can be found [https://github.com/EcoStruxure/OLGA/wiki/Webservice-User-Guide](here)
 
 ### Build An Container Image for Any Module
-OLGA uses Google Container Tool called "JIB" which makes the containerization of any module like a breeze, just we have to add our image hub info in configuration clause under JIB plug in pom.xml and run mvn command [https://github.com/GoogleContainerTools/jib/blob/master/jib-maven-plugin/README.md].
+OLGA uses Google Container Tool, [JIB](https://github.com/GoogleContainerTools/jib), which makes the containerization of any module like a breeze, by just adding an image hub info in the configuration clause under JIB plug in pom.xml and running [mvn command](https://github.com/GoogleContainerTools/jib/blob/master/jib-maven-plugin/README.md).
 
+```xml
 <configuration>
-	<to>
-		<image>MyImage</image>
-	</to>
+ <to>
+  <image>MyImage</image>
+ </to>
 </configuration>
-
-or we can generate the image locally as .tar file by running this command "mvn compile jib
+```
+or it is possible to generate the image locally as .tar file by running this command:
+```console 
+mvn compile jib
+```
 
 ## Options
 
 OLGA can be configured with the following options:
 
-| Option    | Argument | Description | Mandatory |
-|-----------|----------|-------------|-----------|
+|   Option    | Argument | Description | Restriction|
+|-------------|----------|-------------|-----------|
 | --path | path | a folder path to one or more ontology | Mandatory |
 | --code | code label | generated code: cs, java, or py  | Mandatory |
 | --library | library label | dependency on a library: Trinity, RDF4J  | Mandatory |
@@ -119,6 +123,8 @@ OLGA can be configured with the following options:
 | -preserve | None | relies on the Ontology URI when generating folder structure. When two or more ontologies are given as an input to OLGA it is preferable to use "-preserve" option to avoid overwriting the identical names entities | Optional |
 | --version | `<major>.<minor>.<build>.<revision>` | By default OLGA assigns the Ontology version to the generated library. When the version is missing, OLGA version is assigned to the generated library. This option allows the user to force the version of the generated library | Optional |
 | -partial | None | Relevant for C# code generation only, appends the keyword `partial` to the generated code | Optional |
+| -skipCompile | None | Skips the compilation and packaging after generating the code source | Optional |
+| -skipInverseRelations | None | Skips inverse relations during code generation | Optional |
 
  
 ## Restrictions
