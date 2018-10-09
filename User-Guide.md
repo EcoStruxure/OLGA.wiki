@@ -56,7 +56,7 @@ OLGA is composed of three modules as shown in the figure below.
 ## Compile & Package
 After the prerequisites are installed and the **M2_home** is set, it is now possible to compile OLGA either to be called from a WebService or from a CLI.
 
-Use the following maven command to compile the source code for OLGA to be invoked from a **CLI**:
+**Go to the OLGA root folder**, and use the following maven command to compile the source code for OLGA to be invoked from a **CLI**:
 ```console
 mvn clean install --projects OLGA-Core,OLGA-Cli
 ```
