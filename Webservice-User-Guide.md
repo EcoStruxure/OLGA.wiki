@@ -27,7 +27,8 @@ The service is now running on port ${port}.
 ### End points:
 OLGA As A Service has three end points:
 1. Post request to generate the object oriented model based on an ontology model and the URL ends with "/1.0/generate".
-    Parameters: 
+    Parameters:
+ 
         * code -> "java or cs or python".
 
         * name -> String.
@@ -39,11 +40,17 @@ OLGA As A Service has three end points:
         * version-> String follow the version convention "Optional".
 
         * partial-> Boolean "Optional".
-    Header: Content-Type-> application/xml
+
+    Header: Content-Type-> application/xml.
+
     Body: OWL formatted ontology as raw data.
+
     Response: Generated project.
+
 2. Get request to collect all of the daily log files and the URL ends with "/1.0/admin/collectlogs".
+
     Response: All of the uncleared log files.
+
 3. Get request to clear all of the daily log files and the URL ends with "/1.0/admin/clearlogs".
     
 ## Use the web service
