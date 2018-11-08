@@ -18,7 +18,7 @@ cd OLGA-Ws/target
 java -jar ./OLGA-Ws-0.0.4-with-dependencies.jar
 ```
 The webservice is now running on port 9090, and is reachable at http://localhost:9090/Ontology/OLGAsaas/1.0.0/1.0.
-If you want to run the service on another port, open your file explorer and create an application.properties file in the target folder of Olga-Ws and enter the text "server.port=${port}" with your desired port as ${port}, run the webservice as follow:
+If you want to run the service on another port, open your file explorer and create an application.properties file in the target folder of Olga-Ws and enter the text "server.port=${port}" with your desired port as ${port} or you can modify it before building the web service in "/OLGA-Ws/src/main/resources/application.properties", run the webservice as follow:
 ```console
 java -jar ./OLGA-Ws-0.0.4-with-dependencies.jar application.properties
 ```
