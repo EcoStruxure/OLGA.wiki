@@ -28,12 +28,17 @@ The service is now running on port ${port}.
 OLGA As A Service has three end points:
 1. Post request to generate the object oriented model based on an ontology model and the URL ends with "/1.0/generate".
     Parameters: 
-        * code -> "java or cs or python" 
-        * name -> String
-        * library-> "trinity[cs] or rdf4j[java] or rdfalchemy[python] 
-        * preserve-> Boolean "Optional"
-        * version-> String follow the version convention "Optional"
-        * partial-> Boolean "Optional"
+        * code -> "java or cs or python".
+
+        * name -> String.
+
+        * library-> "trinity[cs] or rdf4j[java] or rdfalchemy[python].
+
+        * preserve-> Boolean "Optional".
+
+        * version-> String follow the version convention "Optional".
+
+        * partial-> Boolean "Optional".
     Header: Content-Type-> application/xml
     Body: OWL formatted ontology as raw data.
     Response: Generated project.
