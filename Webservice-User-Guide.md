@@ -6,7 +6,6 @@ Open a console and navigate to the folder where all the modules are: OLGAAsAServ
 cd /path/to/OLGAAsAService/OLGA
 mvn --projects OLGA-Core,OLGA-Ws clean install
 ```
-#### Note: You can modify the port number or the context path in "/OLGA-Ws/src/main/resources/application.properties".
 Grab a coffee, stretch your legs, this will take some time... Or skip the tests :
 ```console
 cd /path/to/OLGAAsAService/OLGA
