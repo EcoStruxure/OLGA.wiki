@@ -27,7 +27,8 @@ The service is now running on port ${port}.
 ### End points:
 OLGA As A Service has three end points:
 1. Post request to generate the object oriented model based on an ontology model and the URL ends with "/1.0/generate".
-    Parameters:
+
+    `b`Parameters:
  
         * code -> "java or cs or python".
 
