@@ -30,6 +30,10 @@ Therefore, the following must be installed:
 * Java 8 (JDK)
 * [Maven](https://maven.apache.org/install.html) with a version > 3.5.0
 * **M2_HOME** must be set as an environment variable name
+
+The other are optional, please read about the supported **profiles** when building OLGA.
+
+For .Net code compilation:
 * [.Net SDK](https://www.microsoft.com/net/learn/get-started/windows) for C# libraries build.
 
 For Python Code generation (optional) **however, the maven build needs to skip the tests (-DskipTests=true)**
@@ -56,10 +60,20 @@ OLGA is composed of three modules as shown in the figure below.
 ## Compile & Package
 After the prerequisites are installed and the **M2_home** is set, it is now possible to compile OLGA either to be called from a WebService or from a CLI.
 
+OLGA supports `Profiles` which allows to execute tests only for a specific language (Java, Csharp, or Python). The reason behind the profiles is to allow users to select the languages they are interested in and therefore install only the required dependencies.
+* Java profile: `-P java`
+* Python profile: `-P python`
+* CSharp profile: `-P csharp`
+
+For example to run the the `OLGA-Core` and `OLGA-Cli` to generate and compile code in Java only:
+```console
+mvn clean install --projects OLGA-Core,OLGA-Cli -P java
+``` 
+
 **Go to the OLGA root folder**, and use the following maven command to compile the source code for OLGA to be invoked from a **CLI**:
 ```console
 mvn clean install --projects OLGA-Core,OLGA-Cli
-```
+``` 
 To skip the tests, use the following command:
 ```console
 mvn clean install --projects OLGA-Core,OLGA-Cli -DskipTests=true
